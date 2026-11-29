@@ -37,10 +37,10 @@
                 refreshRate = mkStrOption "Refresh rate of the monitor.";
                 position = mkStrOption "Position of the monitor in the layout.";
                 scaling = mkStrOption "Scaling factor for the monitor.";
-                workspaceIndex = lib.mkOption {
+                offset = lib.mkOption {
                   type = lib.types.int;
                   default = 0;
-                  description = "0 for workspaces 1-10, 1 for workspaces 11-20, etc.";
+                  description = "0 for workspaces 1-10, 10 for workspaces 11-20, etc.";
                 };
               };
             }

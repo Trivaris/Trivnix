@@ -31,7 +31,15 @@
             dns = {
               magic_dns = true;
               base_domain = hsPreferences.dns.domain;
-              extra_records = (lib.optionals hpPreferences.enable [ { name = hpPreferences.reverseProxy.domain; type = "A"; value = hpPreferences.ipAddr; } ]) ++ hsPreferences.dns.records;
+              extra_records =
+                (lib.optionals hpPreferences.enable [
+                  {
+                    name = hpPreferences.reverseProxy.domain;
+                    type = "A";
+                    value = hpPreferences.ipAddr;
+                  }
+                ])
+                ++ hsPreferences.dns.records;
               nameservers = {
                 split = hsPreferences.dns.nameservers;
                 global = hsPreferences.dns.globalNameservers;
@@ -48,7 +56,11 @@
               issuer = "https://${piPreferences.reverseProxy.domain}";
               client_id = piPreferences.clientId;
               client_secret_path = config.sops.secrets.headscale-oidc-secret.path;
-              scope = [ "openid" "profile" "email" ];
+              scope = [
+                "openid"
+                "profile"
+                "email"
+              ];
               pkce.enabled = true;
             };
 

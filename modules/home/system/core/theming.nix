@@ -105,8 +105,11 @@
         ];
       };
 
-      dconf.settings."org/gnome/desktop/interface".color-scheme =
-        if hostTheming.darkMode then "prefer-dark" else "prefer-light";
+      dconf.settings."org/gnome/desktop/interface" = {
+        color-scheme = if hostTheming.darkMode then "prefer-dark" else "prefer-light";
+        font-antialiasing = "grayscale"; 
+        font-rgba-order = "rgb";
+      };
 
       gtk = {
         enable = true;
@@ -122,8 +125,16 @@
         };
 
         gtk2.enable = false;
-        gtk3.extraConfig.gtk-application-prefer-dark-theme = if hostTheming.darkMode then 1 else 0;
-        gtk4.extraConfig.gtk-application-prefer-dark-theme = if hostTheming.darkMode then 1 else 0;
+        gtk3.extraConfig = {
+          gtk-application-prefer-dark-theme = if hostTheming.darkMode then 1 else 0;
+          gtk-xft-antialias = 1;
+          gtk-xft-rgba = "none";
+        };
+        gtk4.extraConfig = {
+          gtk-application-prefer-dark-theme = if hostTheming.darkMode then 1 else 0;
+          gtk-xft-antialias = 1;
+          gtk-xft-rgba = "none";
+        };
       };
     };
 }

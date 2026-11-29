@@ -32,6 +32,7 @@
           pkgs.wtype
           pkgs.nautilus
           pkgs.loupe
+          pkgs.nwg-displays
         ];
 
         programs.hyprshot = {

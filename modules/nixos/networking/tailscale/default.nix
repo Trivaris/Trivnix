@@ -1,6 +1,11 @@
 {
   flake.nixosModules.networking-tailscale =
-    { pkgs, lib, config, ... }:
+    {
+      pkgs,
+      lib,
+      config,
+      ...
+    }:
     let
       tsPreferences = config.host.preferences.tailscale;
     in
@@ -34,7 +39,7 @@
           extraUpFlags = [
             "--login-server=${tsPreferences.loginServer}"
             "--accept-routes"
-            "--operator=${tsPreferences.operator}"  
+            "--operator=${tsPreferences.operator}"
           ];
         };
       };

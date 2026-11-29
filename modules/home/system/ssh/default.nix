@@ -20,7 +20,7 @@
             "*" = {
               identitiesOnly = true;
               addKeysToAgent = "no";
-              identityFile = [ config.sops.secrets.ssh-private-key.path];
+              identityFile = [ config.sops.secrets.ssh-private-key.path ];
             };
           }
           config.home.preferences.sshHosts
