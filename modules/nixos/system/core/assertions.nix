@@ -33,11 +33,6 @@
           message = "host.theming.scheme is missing base16 colors: ${lib.concatStringsSep ", " missingSchemeKeys}.";
         }
         {
-          assertion =
-            hostPreferences.headless || (config.users.users.${hostInfo.loginUser}.isNormalUser or false);
-          message = "host.info.loginUser (${hostInfo.loginUser}) must be a normal user defined in users.users.";
-        }
-        {
           assertion = !(isSetExplicitly themingOptions.schemeName && isSetExplicitly themingOptions.scheme);
           message = ''
             host.theming.schemeName and host.theming.scheme are both set.

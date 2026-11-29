@@ -30,7 +30,6 @@ let
         host.info = {
           name = "<host.info.name>";
           configName = "<host.info.configName>";
-          loginUser = docUser;
           stateVersion = trivnix.lib.trivial.release;
           architecture = builtins.currentSystem;
           monitors = { };

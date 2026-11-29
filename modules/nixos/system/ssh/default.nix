@@ -30,7 +30,6 @@
     {
       programs.ssh = {
         knownHosts = knownHosts;
-        startAgent = true;
       };
     };
 }
