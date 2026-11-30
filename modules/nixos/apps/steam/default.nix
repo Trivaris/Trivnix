@@ -15,9 +15,9 @@
 
       config = lib.mkIf steamPreferences.enable {
         environment.systemPackages = [
-          pkgs.heroic
           pkgs.r2modman
           pkgs.steamtinkerlaunch
+          pkgs.epic-games-launcher
         ];
 
         programs.gamescope.enable = true;

@@ -32,7 +32,6 @@ let
           configName = "<host.info.configName>";
           stateVersion = trivnix.lib.trivial.release;
           architecture = builtins.currentSystem;
-          monitors = { };
         };
         system.stateVersion = trivnix.lib.trivial.release;
         users.users.${docUser}.isNormalUser = true;

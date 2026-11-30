@@ -1,28 +1,53 @@
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import Quickshell.Hyprland
 
 Item {
     id: wsRoot
     property var scheme
     property var wsIconOverrides
-    property var monitorsMap: ({})
     property string monitorName: ""
     property string isActiveMonitor
     property real expansionProgress: 1
     property bool showPills: false
     readonly property bool pillsVisible: expansionProgress > 0.01 || showPills
 
-    property int workspaceIndex: (monitorsMap && monitorName && monitorsMap[monitorName]) 
-        ? (monitorsMap[monitorName].workspaceIndex || 0) : 0
+    readonly property var hyprMonitor: Hyprland.monitors.values.find(m => m.name === monitorName) ?? null
 
-    property var persistentIds: [
-        1 + (workspaceIndex * 10),
-        2 + (workspaceIndex * 10),
-        3 + (workspaceIndex * 10),
-        4 + (workspaceIndex * 10),
-        5 + (workspaceIndex * 10)
-    ]
+    property var wsOffsets: ({})
+    property int wsOffset: wsOffsets[monitorName] ?? 0
+
+    Process {
+        id: offsetProc
+        command: ["hyprctl", "repl", "_G.wsOffsetsJson()"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                // pull the JSON object out of whatever repl prints around it
+                const s = text.indexOf("{"), e = text.lastIndexOf("}")
+                if (s < 0 || e < s) return
+                try { wsRoot.wsOffsets = JSON.parse(text.slice(s, e + 1)) }
+                catch (err) { console.warn("wsOffsets: bad output:", text) }
+            }
+        }
+    }
+    Component.onCompleted: offsetProc.running = true
+
+    Connections {
+        target: Hyprland
+        function onRawEvent(event) {
+            if (event.name.startsWith("monitoradded")
+                || event.name.startsWith("monitorremoved")
+                || event.name === "configreloaded")
+                offsetProc.running = true
+        }
+    }
+
+    property var persistentIds: [1, 2, 3, 4, 5].map(i => i + wsOffset)
+
+    function getMonitorActiveId() {
+        return hyprMonitor?.activeWorkspace?.id ?? -1
+    }
 
     implicitWidth: wsRow.implicitWidth
     implicitHeight: wsRow.implicitHeight
@@ -50,12 +75,6 @@ Item {
 
         if (typeof override !== "undefined") return { text: override.text, color: override.color }
         else return { text: "", color: scheme.base05 }
-    }
-
-    function getMonitorActiveId() {
-        if (!Hyprland || !Hyprland.monitors) return -1;
-        const m = Hyprland.monitors.values.find(m => m.name === monitorName);
-        return m && m.activeWorkspace ? m.activeWorkspace.id : -1;
     }
 
     Timer {
@@ -144,7 +163,7 @@ Item {
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
 
-                    onClicked: Hyprland.dispatch(`hl.dsp.focus({ workspace = "${wsButton.wsId}" })`)
+                    onClicked: Hyprland.dispatch(`hl.dsp.focus({ workspace = "${wsButton.wsId}", on_current_monitor = true })`)
                     onWheel: wheel => {
                         if (wheel.angleDelta.y > 0) Hyprland.dispatch("hl.dsp.focus({ workspace = 'm+1' })")
                         else Hyprland.dispatch("hl.dsp.focus({ workspace = 'm-1' })")

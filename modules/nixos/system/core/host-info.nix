@@ -23,28 +23,6 @@
         wireguardName = mkStrOptionWithDefault "Name of the WireGuard peer for this host." config.host.info.configName;
         stateVersion = mkStrOption "NixOS state version used by this host.";
         architecture = mkStrOption "System architecture of this host.";
-        primaryMonitor = lib.mkOption {
-          type = lib.types.nullOr lib.types.nonEmptyStr;
-          default = null;
-          description = "Identifier of the primary monitor, if this host has a graphical display.";
-        };
-        monitors = lib.mkOption {
-          type = lib.types.attrsOf (
-            lib.types.submodule {
-              options = {
-                resolution = mkStrOption "Resolution of the monitor.";
-                refreshRate = mkStrOption "Refresh rate of the monitor.";
-                position = mkStrOption "Position of the monitor in the layout.";
-                scaling = mkStrOption "Scaling factor for the monitor.";
-                offset = lib.mkOption {
-                  type = lib.types.int;
-                  default = 0;
-                  description = "0 for workspaces 1-10, 10 for workspaces 11-20, etc.";
-                };
-              };
-            }
-          );
-        };
       };
     };
 }

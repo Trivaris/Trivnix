@@ -76,7 +76,10 @@
         awww-monitor-hotplug = {
           Unit = {
             Description = "Re-apply wallpaper on monitor hotplug";
-            After = [ "awww-daemon.service" ];
+            After = [
+              "graphical-session.target"
+              "awww-daemon.service"
+            ];
             Requires = [ "awww-daemon.service" ];
             PartOf = [ "graphical-session.target" ];
           };

@@ -14,6 +14,5 @@ Singleton {
     }
 
     readonly property var scheme: JSON.parse(loadJson("scheme.json"))
-    readonly property var monitors: JSON.parse(loadJson("monitors.json"))
     readonly property var wsIconOverrides: JSON.parse(loadJson("wsIconOverrides.json"))
 }

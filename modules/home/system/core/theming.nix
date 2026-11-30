@@ -107,7 +107,7 @@
 
       dconf.settings."org/gnome/desktop/interface" = {
         color-scheme = if hostTheming.darkMode then "prefer-dark" else "prefer-light";
-        font-antialiasing = "grayscale"; 
+        font-antialiasing = "grayscale";
         font-rgba-order = "rgb";
       };
 

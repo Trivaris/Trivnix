@@ -7,7 +7,6 @@
       ...
     }:
     let
-      hostInfo = config.host.info;
       hostPreferences = config.host.preferences;
       themingOptions = options.host.theming;
       hostTheming = config.host.theming;
@@ -22,12 +21,7 @@
           assertion = !hostPreferences.headless || !config.programs.hyprland.enable;
           message = "host.preferences.headless cannot be enabled together with programs.hyprland.enable.";
         }
-        {
-          assertion =
-            hostPreferences.headless
-            || (hostInfo.primaryMonitor != null && builtins.hasAttr hostInfo.primaryMonitor hostInfo.monitors);
-          message = "host.info.primaryMonitor must identify an entry in host.info.monitors.";
-        }
+
         {
           assertion = missingSchemeKeys == [ ];
           message = "host.theming.scheme is missing base16 colors: ${lib.concatStringsSep ", " missingSchemeKeys}.";

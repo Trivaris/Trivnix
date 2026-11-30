@@ -51,7 +51,6 @@
           "quickshell/wsIconOverrides.json".text =
             builtins.toJSON config.user.preferences.quickshell.wsIconOverrides;
           "quickshell/scheme.json".text = builtins.toJSON osConfig.host.theming.scheme;
-          "quickshell/monitors.json".text = builtins.toJSON osConfig.host.info.monitors;
           "quickshell/weather.sh" = {
             executable = true;
             text = import ./_scripts/weather.nix pkgs;

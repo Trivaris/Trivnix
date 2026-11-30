@@ -84,26 +84,6 @@
         "type": "github"
       }
     },
-    "epic-games-launcher": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795094956,
-        "narHash": "sha256-8Ww9hZeb0BNDVOyCaWenDKprT/57q3zxUIi9ZoNSUKQ=",
-        "owner": "kjetteren",
-        "repo": "epic-games-launcher-flake",
-        "rev": "114aa68f7d0dbc65b3bd72f842c0db712bec9552",
-        "type": "github"
-      },
-      "original": {
-        "owner": "kjetteren",
-        "repo": "epic-games-launcher-flake",
-        "type": "github"
-      }
-    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -803,7 +783,6 @@
     "root": {
       "inputs": {
         "disko": "disko",
-        "epic-games-launcher": "epic-games-launcher",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "hyprland": "hyprland",

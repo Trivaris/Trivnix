@@ -10,7 +10,6 @@ PanelWindow {
 
     property bool isActiveMonitor
     property var scheme: Config.scheme
-    property var monitors: Config.monitors
     property var wsIconOverrides: Config.wsIconOverrides
 
     property bool autoHide: true
@@ -90,7 +89,6 @@ PanelWindow {
             scheme: root.scheme
             wsIconOverrides: root.wsIconOverrides
             monitorName: root.screen.name
-            monitorsMap: root.monitors
             expansionProgress: root.reveal
         }
     }
