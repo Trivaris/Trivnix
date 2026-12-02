@@ -7,13 +7,12 @@
     }:
     let
       matrixPreferences = config.host.preferences.matrix;
-      secrets = config.sops.secrets;
     in
     {
       config = lib.mkIf matrixPreferences.enable {
         services.matrix-conduit = {
           enable = true;
-          secretFile = secrets.matrix-secrets.path;
+          secretFile = config.sops.templates.matrix-secrets.path;
           settings.global = {
             address =
               if matrixPreferences.reverseProxy.enable then "0.0.0.0" else matrixPreferences.reverseProxy.domain;

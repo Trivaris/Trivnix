@@ -22,7 +22,7 @@
 
             hostKeys = [
               {
-                inherit (config.sops.secrets.ssh-host-key) path;
+                path = config.sops.secrets."ssh/host-key".path;
                 type = "ed25519";
               }
             ];

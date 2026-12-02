@@ -32,7 +32,7 @@
         # host.preferences.mailServer = lib.mkIf vaultwardenPreferences.sendMails {
         #   extraDomains = [ "vault" ];
         #   accounts."no-reply@vaultwarden.${mailServerPreferences.domain}".passwordFile =
-        #     secrets.mail-vaultwarden-password.path;
+        #     secrets."vaultwarden/mail-password".path;
         # };
       };
     };

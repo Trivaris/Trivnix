@@ -25,7 +25,7 @@
       config = lib.mkIf tsPreferences.enable {
         environment.systemPackages = [ pkgs.trayscale ];
         networking.firewall.trustedInterfaces = [ "tailscale0" ];
-        sops.secrets.tailscale-auth-key = {
+        sops.secrets."tailscale/auth-key" = {
           sopsFile = config.host.private.secrets.commonSecretsFile;
           owner = "root";
           group = "root";
@@ -35,7 +35,7 @@
           enable = true;
           openFirewall = true;
           useRoutingFeatures = "client";
-          authKeyFile = config.sops.secrets.tailscale-auth-key.path;
+          authKeyFile = config.sops.secrets."tailscale/auth-key".path;
           extraUpFlags = [
             "--login-server=${tsPreferences.loginServer}"
             "--accept-routes"

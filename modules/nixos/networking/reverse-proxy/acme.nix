@@ -13,8 +13,8 @@
         security.acme = {
           acceptTerms = true;
           defaults = {
-            credentialFiles."CLOUDFLARE_DNS_API_TOKEN_FILE" = secrets.cloudflare-dns-api-token.path;
-            credentialFiles."CLOUDFLARE_ZONE_API_TOKEN_FILE" = secrets.cloudflare-zone-api-token.path;
+            credentialFiles."CLOUDFLARE_DNS_API_TOKEN_FILE" = secrets."cloudflare/dns-api-token".path;
+            credentialFiles."CLOUDFLARE_ZONE_API_TOKEN_FILE" = secrets."cloudflare/zone-api-token".path;
             dnsProvider = "cloudflare";
             email = reverseProxyPreferences.email;
           };

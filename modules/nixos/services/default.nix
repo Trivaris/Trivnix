@@ -3,8 +3,6 @@
   flake.nixosModules.services = {
     imports = [
       self.nixosModules.services-actual
-      self.nixosModules.services-affine
-      self.nixosModules.services-code-server
       self.nixosModules.services-collabora
       self.nixosModules.services-evolution-api
       self.nixosModules.services-forgejo
