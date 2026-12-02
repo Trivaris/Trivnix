@@ -8,13 +8,12 @@
     let
       vaultwardenPreferences = config.host.preferences.vaultwarden;
       # mailServerPreferences = config.host.preferences.mailServer;
-      secrets = config.sops.secrets;
     in
     {
       config = lib.mkIf vaultwardenPreferences.enable {
         services.vaultwarden = {
           enable = true;
-          environmentFile = secrets.vaultwarden-admin-token.path;
+          environmentFile = config.sops.templates."vaultwarden.env".path;
           config = {
             DOMAIN = "https://${vaultwardenPreferences.reverseProxy.domain}:${toString vaultwardenPreferences.reverseProxy.port}";
             ROCKET_ADDRESS = "127.0.0.1";

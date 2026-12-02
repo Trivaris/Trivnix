@@ -222,11 +222,11 @@
             mode = "0400";
           };
           templates."resume.env" = {
+            restartUnits = [ "docker-resume.service" ];
             content = ''
               AUTH_SECRET=${config.sops.placeholder.resume-auth-secret}
               ENCRYPTION_SECRET=${config.sops.placeholder.resume-encryption-secret}
             '';
-            restartUnits = [ "docker-resume.service" ];
           };
         };
       };
