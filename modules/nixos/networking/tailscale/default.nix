@@ -12,6 +12,7 @@
     {
       options.host.preferences.tailscale = {
         enable = lib.mkEnableOption "Tailscale client";
+        exitNode = lib.mkEnableOption "This node as an exit node";
         loginServer = lib.mkOption {
           type = lib.types.str;
           description = "URL of the Headscale server";
@@ -34,12 +35,15 @@
         services.tailscale = {
           enable = true;
           openFirewall = true;
-          useRoutingFeatures = "client";
+          useRoutingFeatures = if tsPreferences.exitNode then "both" else "client";
           authKeyFile = config.sops.secrets."tailscale/auth-key".path;
           extraUpFlags = [
             "--login-server=${tsPreferences.loginServer}"
             "--accept-routes"
             "--operator=${tsPreferences.operator}"
+          ];
+          extraSetFlags = lib.optionals tsPreferences.exitNode [
+            "--advertise-exit-node"
           ];
         };
       };
